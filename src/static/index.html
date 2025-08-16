@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد نماذج جوجل المتقدم</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .features-bar {
+            background: #f8f9fa;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .feature-item i {
+            color: #4facfe;
+            font-size: 1.2rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .form-section, .ai-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #4facfe;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .requirements-textarea {
+            min-height: 200px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .output-section {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px dashed #dee2e6;
+            display: none;
+        }
+
+        .output-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .output-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .json-output {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            direction: ltr;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-connected {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .help-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #28a745;
+        }
+
+        .notification.error {
+            background: #dc3545;
+        }
+
+        .notification.info {
+            background: #17a2b8;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .features-bar {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-rocket"></i> مولد نماذج جوجل المتقدم</h1>
+            <p>أنشئ نماذج جوجل بذكاء اصطناعي واربطها مع جوجل درايف</p>
+        </div>
+        
+        <div class="features-bar">
+            <div class="feature-item">
+                <i class="fab fa-google"></i>
+                <span>Google Forms API</span>
+            </div>
+            <div class="feature-item">
+                <i class="fab fa-google-drive"></i>
+                <span>Google Drive</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-robot"></i>
+                <span>ChatGPT AI</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-language"></i>
+                <span>دعم كامل للعربية</span>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-edit"></i>
+                    إنشاء النموذج
+                </h2>
+                
+                <form id="formsGenerator">
+                    <div class="form-group">
+                        <label for="formTitle">عنوان النموذج</label>
+                        <input type="text" id="formTitle" name="formTitle" placeholder="مثال: استبيان رضا العملاء" required>
+                        <div class="help-text">أدخل عنوان واضح ومختصر للنموذج</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formDescription">وصف النموذج</label>
+                        <textarea id="formDescription" name="formDescription" placeholder="مثال: يرجى تقديم ملاحظاتكم القيمة حول خدماتنا لمساعدتنا في التحسين" required></textarea>
+                        <div class="help-text">اكتب وصفاً موجزاً يوضح الغرض من النموذج</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requirements">الأسئلة والمتطلبات</label>
+                        <textarea id="requirements" name="requirements" class="requirements-textarea" placeholder="مثال:
+الاسم الكامل (مطلوب)
+البريد الإلكتروني
+تقييم الخدمة (مقياس من 1-5)
+أي خدمات استخدمتها؟ (اختيار متعدد: الخدمة أ، الخدمة ب، الخدمة ج)
+تعليقات إضافية (إجابة طويلة)
+تاريخ الزيارة
+وقت الزيارة" required></textarea>
+                        <div class="help-text">
+                            اكتب كل سؤال في سطر منفصل أو استخدم الذكاء الاصطناعي لتوليد الأسئلة
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-cogs"></i>
+                            إنشاء JSON
+                        </button>
+                        <button type="button" id="createFormBtn" class="btn btn-success" disabled>
+                            <i class="fab fa-google"></i>
+                            إنشاء نموذج جوجل
+                        </button>
+                        <button type="button" id="saveToDriveBtn" class="btn btn-info" disabled>
+                            <i class="fab fa-google-drive"></i>
+                            حفظ في درايف
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="ai-section">
+                <h2 class="section-title">
+                    <i class="fas fa-robot"></i>
+                    الذكاء الاصطناعي
+                </h2>
+                
+                <div class="form-group">
+                    <label for="aiTopic">موضوع النموذج</label>
+                    <input type="text" id="aiTopic" placeholder="مثال: تقييم خدمة العملاء، استبيان الموظفين، تقييم المنتج">
+                    <div class="help-text">أدخل موضوع النموذج لتوليد أسئلة ذكية</div>
+                </div>
+                
+                <button type="button" id="enhanceWithAI" class="btn btn-warning">
+                    <i class="fas fa-magic"></i>
+                    توليد أسئلة بالذكاء الاصطناعي
+                </button>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>حالة الاتصال</label>
+                    <div id="authStatus" class="status-indicator status-disconnected">
+                        <i class="fas fa-times-circle"></i>
+                        غير متصل بجوجل
+                    </div>
+                    <div class="help-text">
+                        للاستفادة من جميع المميزات، يرجى تسجيل الدخول إلى حساب جوجل
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>الإجراءات السريعة</label>
+                    <div class="action-buttons">
+                        <button type="button" id="checkAuthBtn" class="btn btn-info">
+                            <i class="fas fa-sync"></i>
+                            تحقق من الاتصال
+                        </button>
+                        <button type="button" id="listFilesBtn" class="btn btn-info">
+                            <i class="fas fa-list"></i>
+                            عرض الملفات
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="outputSection" class="output-section">
+                <h3>
+                    <i class="fas fa-code"></i>
+                    كود JSON للنموذج
+                </h3>
+                <div id="jsonOutput" class="json-output"></div>
+                <div class="action-buttons">
+                    <button id="copyBtn" class="btn btn-info">
+                        <i class="fas fa-copy"></i>
+                        نسخ الكود
+                    </button>
+                    <button id="downloadBtn" class="btn btn-success">
+                        <i class="fas fa-download"></i>
+                        تحميل ملف
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        let currentFormJson = null;
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Check authentication status
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/forms/auth-status');
+                const data = await response.json();
+                
+                const authStatus = document.getElementById('authStatus');
+                if (data.authenticated) {
+                    authStatus.className = 'status-indicator status-connected';
+                    authStatus.innerHTML = '<i class="fas fa-check-circle"></i> متصل بجوجل';
+                } else {
+                    authStatus.className = 'status-indicator status-disconnected';
+                    authStatus.innerHTML = '<i class="fas fa-times-circle"></i> غير متصل بجوجل';
+                }
+            } catch (error) {
+                console.error('Error checking auth status:', error);
+            }
+        }
+
+        // Generate JSON
+        document.getElementById('formsGenerator').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formTitle = document.getElementById('formTitle').value;
+            const formDescription = document.getElementById('formDescription').value;
+            const requirements = document.getElementById('requirements').value;
+            
+            try {
+                const response = await fetch('/api/forms/generate-json', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        formTitle,
+                        formDescription,
+                        requirements
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentFormJson = data.json;
+                    document.getElementById('jsonOutput').textContent = JSON.stringify(data.json, null, 2);
+                    document.getElementById('outputSection').classList.add('show');
+                    document.getElementById('createFormBtn').disabled = false;
+                    document.getElementById('saveToDriveBtn').disabled = false;
+                    
+                    showNotification('تم إنشاء JSON بنجاح!', 'success');
+                    
+                    // Smooth scroll to output
+                    document.getElementById('outputSection').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                } else {
+                    showNotification('خطأ في إنشاء JSON: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showNotification('خطأ في الاتصال بالخادم', 'error');
+                console.error('Error:', error);
+            }
+        });
+
+        // Create Google Form
+        document.getElementById('createFormBtn').addEventListener('click', async function() {
+            if (!currentFormJson) return;
+            
+            const button = this;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="loading"></span> جاري الإنشاء...';
+            button.disabled = true;
+            
+            try {
+                const response = await fetch('/api/forms/create-form', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        formTitle: currentFormJson.title,
+                        formDescription: currentFormJson.description,
+                        questions: currentFormJson.questions
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    // Open the form in a new tab
+                    window.open(data.form_url, '_blank');
+                } else {
+                    showNotification('خطأ في إنشاء النموذج: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showNotification('خطأ في الاتصال بالخادم', 'error');
+                console.error('Error:', error);
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        });
+
+        // Save to Drive
+        document.getElementById('saveToDriveBtn').addEventListener('click', async function() {
+            if (!currentFormJson) return;
+            
+            const button = this;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="loading"></span> جاري الحفظ...';
+            button.disabled = true;
+            
+            try {
+                const filename = `${currentFormJson.title || 'google_form'}.json`;
+                const response = await fetch('/api/drive/save-to-drive', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        formJson: currentFormJson,
+                        filename: filename
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    // Open the file in a new tab
+                    window.open(data.file_url, '_blank');
+                } else {
+                    showNotification('خطأ في حفظ الملف: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showNotification('خطأ في الاتصال بالخادم', 'error');
+                console.error('Error:', error);
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        });
+
+        // Enhance with AI
+        document.getElementById('enhanceWithAI').addEventListener('click', async function() {
+            const formTitle = document.getElementById('formTitle').value;
+            const formDescription = document.getElementById('formDescription').value;
+            const topic = document.getElementById('aiTopic').value;
+            
+            if (!topic) {
+                showNotification('يرجى إدخال موضوع النموذج أولاً', 'error');
+                return;
+            }
+            
+            const button = this;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="loading"></span> جاري التوليد...';
+            button.disabled = true;
+            
+            try {
+                const response = await fetch('/api/forms/enhance-with-ai', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        formTitle,
+                        formDescription,
+                        topic
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('requirements').value = data.enhanced_questions;
+                    showNotification('تم توليد الأسئلة بنجاح!', 'success');
+                } else {
+                    showNotification('خطأ في توليد الأسئلة: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showNotification('خطأ في الاتصال بالخادم', 'error');
+                console.error('Error:', error);
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        });
+
+        // Copy JSON
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const jsonText = document.getElementById('jsonOutput').textContent;
+            navigator.clipboard.writeText(jsonText).then(function() {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> تم النسخ!';
+                btn.style.background = '#28a745';
+                
+                setTimeout(function() {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            });
+        });
+
+        // Download JSON
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            if (!currentFormJson) return;
+            
+            const dataStr = JSON.stringify(currentFormJson, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `${currentFormJson.title || 'google_form'}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        });
+
+        // Check auth button
+        document.getElementById('checkAuthBtn').addEventListener('click', checkAuthStatus);
+
+        // List files button
+        document.getElementById('listFilesBtn').addEventListener('click', async function() {
+            try {
+                const response = await fetch('/api/drive/list-files');
+                const data = await response.json();
+                
+                if (data.success) {
+                    console.log('Files:', data.files);
+                    showNotification(`تم العثور على ${data.files.length} ملف`, 'info');
+                } else {
+                    showNotification('خطأ في عرض الملفات: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showNotification('خطأ في الاتصال بالخادم', 'error');
+                console.error('Error:', error);
+            }
+        });
+
+        // Check auth status on page load
+        checkAuthStatus();
+    </script>
+</body>
+</html>
